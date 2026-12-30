@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: "Nandhakumar Saravanan",
     template: "%s — Nandhakumar Saravanan",
   },
-  description: "Projects, writing, reading notes, and talks in one place.",
+  description: "Projects, blogs, and presentations in one place.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

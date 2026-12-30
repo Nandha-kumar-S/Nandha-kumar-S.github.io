@@ -11,6 +11,17 @@ import {
 } from "@/components/ui";
 import { getReadingNotes } from "@/lib/content";
 
+/**
+ * PARKED — not part of the live site.
+ *
+ * The leading underscore on `_reading/` makes this a Next.js "private folder":
+ * the router ignores it and everything under it, so neither this page nor the
+ * per-note pages are built or deployed. The code and the notes in
+ * content/data.ts are kept intact so the section can come back.
+ *
+ * To restore: rename `_reading/` back to `reading/`, and re-add
+ * `{ href: "/reading", label: "Reading" }` to NAV_ITEMS in site-nav.tsx.
+ */
 export const metadata: Metadata = {
   title: "Reading Notes",
   description: "Research papers, with notes on each.",

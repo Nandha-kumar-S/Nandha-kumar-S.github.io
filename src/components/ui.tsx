@@ -251,21 +251,6 @@ export function CardHeader({
   );
 }
 
-/**
- * A strong type marker for cards that sit alongside a different kind of thing.
- *
- * The Publications page mixes software packages with research papers, so each
- * card has to say which it is at a glance. Inverted fill makes it read as a
- * label rather than as content.
- */
-export function KindBadge({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-block rounded-full bg-inverted px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-inverted-ink">
-      {children}
-    </span>
-  );
-}
-
 export function TagList({ tags }: { tags: string[] }) {
   return (
     <ul className="mt-4 flex flex-wrap gap-2">

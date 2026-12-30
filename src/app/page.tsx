@@ -77,7 +77,7 @@ export default async function HomePage() {
 
           <div className="mt-5">
             <Link
-              href="/building"
+              href="/projects"
               className="inline-flex items-center gap-2 rounded-full bg-inverted px-5 py-2.5 text-sm text-inverted-ink transition-opacity hover:opacity-85"
             >
               See the work <span aria-hidden="true">→</span>

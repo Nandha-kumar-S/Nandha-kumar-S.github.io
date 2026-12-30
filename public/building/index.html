@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  Redirect stub: /building/ was renamed to /projects/. Static hosting (GitHub Pages)
+  can't send a server-side redirect, so this page forwards the visitor.
+  - JS path keeps the #fragment, so /building/#section lands on the same section.
+  - meta refresh is the no-JS fallback (fragment is lost there).
+  - canonical + noindex tell search engines the real page is /projects/.
+  Safe to delete once old links have stopped arriving.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved to /projects/</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/projects/" />
+    <meta http-equiv="refresh" content="0; url=/projects/" />
+    <script>location.replace("/projects/" + location.search + location.hash);</script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="/projects/">/projects/</a>.</p>
+  </body>
+</html>

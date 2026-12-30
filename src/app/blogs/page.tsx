@@ -12,23 +12,24 @@ import {
 import { getBlogPosts } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Writing",
+  title: "Blogs",
   description: "Articles and blog posts, with links to the full text.",
 };
 
 /**
  * Blog posts only.
  *
- * Research papers moved to /building/publications, so they appear in exactly
- * one place. Writing is now unambiguously "things I wrote on Medium".
+ * Research papers live in the Publications section of /projects, so they
+ * appear in exactly one place. This page is unambiguously "things I wrote on
+ * Medium".
  */
-export default async function WritingPage() {
+export default async function BlogsPage() {
   const posts = await getBlogPosts();
 
   return (
     <Container wide>
       <PageTitle
-        title="writing"
+        title="blogs"
         intro="Articles and blog posts, with links to the full text."
       />
 

@@ -83,10 +83,9 @@ export type WorkProject = {
   narrative?: string;
   tech: string[];
   /**
-   * Marks this for the homepage's curated strip. `getFeatured*` in
-   * lib/content.ts shows featured items first, then pads with the most
-   * recent non-featured ones — a quadrant never looks sparse just because
-   * curation hasn't caught up with content. Same field name and meaning on
+   * Hand-curated "worth leading with" flag. Today only the CV page reads it
+   * (to pick which personal projects make the cut); the homepage stopped
+   * showing items, so nothing else does. Same field name and meaning on
    * every content type below — see the TODO in docs/PLANNING.md about
    * keeping that uniform once this moves to a database.
    */

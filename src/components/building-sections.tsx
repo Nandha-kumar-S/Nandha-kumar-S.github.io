@@ -1,5 +1,5 @@
 /**
- * The five groups that make up /building, one component each.
+ * The groups that make up /projects, one component each.
  *
  * They live together on a single scrollable page today because each holds only
  * a handful of entries. Each is deliberately self-contained and takes its data
@@ -24,7 +24,6 @@ import {
   CardHeader,
   ExpandableCard,
   FieldBlock,
-  KindBadge,
   Meta,
   OutboundLink,
   SectionTitle,
@@ -200,7 +199,7 @@ export function OpenSourceSection({
 }
 
 /**
- * Hackathons sit under Building rather than Speaking — an entry is a built
+ * Hackathons sit under Projects rather than Presentations — an entry is a built
  * thing, and the placement is its outcome.
  */
 export function HackathonsSection({ wins }: { wins: HackathonWin[] }) {
@@ -261,66 +260,78 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 /**
- * Two different kinds of published artifact in one group: software packages and
- * research papers. Each card carries a badge naming its kind, so a reader never
- * has to infer which is which from the surrounding fields.
+ * Research papers only. "Publication" means peer-reviewed or preprint research
+ * to the readers this site is for — software lives under Packages, so the
+ * heading never promises a paper that isn't there.
+ *
+ * Renders nothing when empty, rather than a "nothing yet" placeholder: an empty
+ * Publications heading reads as a gap, an absent one reads as nothing at all.
+ * The page drops the matching nav entry by the same test.
  */
 export function PublicationsSection({
-  packages,
   publications,
 }: {
-  packages: Package[];
   publications: Publication[];
 }) {
-  const isEmpty = packages.length === 0 && publications.length === 0;
+  if (publications.length === 0) return null;
 
   return (
     <Group
       id="publications"
       title="Publications"
-      description="Packages published to a registry, and research papers."
+      description="Research papers — published, under review, or in progress."
     >
-      {isEmpty ? (
-        <p className="text-ink-muted">Nothing published yet.</p>
+      <CardGrid>
+        {publications.map((publication) => (
+          <Card key={publication.slug}>
+            <CardHeader
+              title={publication.title}
+              meta={
+                <Meta>
+                  {publication.venue} · {publication.year} ·{" "}
+                  {STATUS_LABEL[publication.status] ?? publication.status}
+                </Meta>
+              }
+            />
+            <p className="mt-2.5 text-sm">{publication.description}</p>
+            {publication.url ? (
+              <div className="mt-4 text-sm">
+                <OutboundLink href={publication.url}>View paper</OutboundLink>
+              </div>
+            ) : null}
+          </Card>
+        ))}
+      </CardGrid>
+    </Group>
+  );
+}
+
+/**
+ * Software released to a package registry. A release is its own signal —
+ * someone can `pip install` it today — which is why it gets a group rather
+ * than folding into Personal Projects and losing the registry link and date.
+ */
+export function PackagesSection({ packages }: { packages: Package[] }) {
+  return (
+    <Group
+      id="packages"
+      title="Packages"
+      description="Libraries released to a public package registry."
+    >
+      {packages.length === 0 ? (
+        <p className="text-ink-muted">Nothing released yet.</p>
       ) : (
         <CardGrid>
-          {/* Research papers first — they carry more weight in this context. */}
-          {publications.map((publication) => (
-            <Card key={publication.slug}>
-              <KindBadge>Research Paper</KindBadge>
-              <div className="mt-2.5">
-                <CardHeader
-                  title={publication.title}
-                  meta={
-                    <Meta>
-                      {publication.venue} · {publication.year} ·{" "}
-                      {STATUS_LABEL[publication.status] ?? publication.status}
-                    </Meta>
-                  }
-                />
-              </div>
-              <p className="mt-2.5 text-sm">{publication.description}</p>
-              {publication.url ? (
-                <div className="mt-4 text-sm">
-                  <OutboundLink href={publication.url}>View paper</OutboundLink>
-                </div>
-              ) : null}
-            </Card>
-          ))}
-
           {packages.map((pkg) => (
             <Card key={pkg.slug}>
-              <KindBadge>Package</KindBadge>
-              <div className="mt-2.5">
-                <CardHeader
-                  title={pkg.name}
-                  meta={
-                    <Meta>
-                      {pkg.registry} · {formatDate(pkg.publishedOn)}
-                    </Meta>
-                  }
-                />
-              </div>
+              <CardHeader
+                title={pkg.name}
+                meta={
+                  <Meta>
+                    {pkg.registry} · {formatDate(pkg.publishedOn)}
+                  </Meta>
+                }
+              />
               <p className="mt-2.5 text-sm">{pkg.description}</p>
               {/* Registry first (that's how you get it), source second. */}
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">

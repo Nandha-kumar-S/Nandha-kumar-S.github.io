@@ -376,9 +376,9 @@ export const blogPosts: BlogPost[] = [
 
 /**
  * Empty on purpose — the paper isn't published yet and shouldn't appear in the
- * UI until it is. An empty array renders nothing: /building/publications falls
- * back to the packages alone, and the homepage's Featured Publication quadrant
- * picks the package instead. Nothing needs changing to switch it back on.
+ * UI until it is. An empty array hides the Publications section on /projects
+ * and its entry in the section strip; adding an entry brings both back with no
+ * code change. Research papers only — packages go in `packages` above.
  *
  * When it's out, fill in the real values and uncomment:
  *
@@ -395,8 +395,24 @@ export const blogPosts: BlogPost[] = [
  */
 export const publications: Publication[] = [];
 
-/** REAL DATA — placeholders removed. A second talk is upcoming. */
+/**
+ * REAL DATA. Shown on /presentations — talks and posters both live here.
+ * Order is newest first for readability only; `getTalks()` sorts by date.
+ */
 export const talks: Talk[] = [
+  {
+    slug: "scdm-2026-golden-thread-poster",
+    // "BCs" rather than "Biomedical Concepts" so the title and the
+    // venue · date line fit on one row. The summary spells it out.
+    title: "The Golden Thread: Automating End to End Traceability with BCs",
+    // No year in the name: the date beside it already says December 2026.
+    venue: "SCDM India Annual Conference",
+    date: "2026-12-05",
+    // Saama work: kept to what the public LinkedIn post states.
+    summary:
+      "We won 1st place in the poster presentation. It made the case for tagging a clinical protocol once with Contextual Biomedical Concepts, so every artifact built from it (eCRFs, data quality checks, risk indicators) stays traceable to the protocol text, and an amendment's impact can be seen the moment it drops.",
+    link: { label: "LinkedIn post", url: "https://lnkd.in/p/gc86RWNa" },
+  },
   {
     slug: "kumaraguru-ai-web-healthcare",
     title: "How AI Contribute to the Healthcare Domain",
@@ -415,6 +431,23 @@ export const talks: Talk[] = [
 ];
 
 export const hackathonWins: HackathonWin[] = [
+  {
+    slug: "scdm-accelerator-hackathon-2026",
+    event: "SCDM Accelerator Hackathon 2026",
+    placement: "Winner",
+    date: "2026-12-05",
+    // Saama work, so this stays at the level of the public LinkedIn post —
+    // nothing here goes beyond what that post already states.
+    summary:
+      "A Saama team entry at the SCDM 2026 India Annual Conference in Bengaluru. CxBC (\"Tag Once, Trace Everywhere\") tags a clinical trial protocol once at the source and generates traceable eCRFs, data quality checks and risk indicators from those tags.",
+    problem:
+      "Around 76% of clinical protocols go through at least one substantial amendment, yet the artifacts built from a protocol (case report forms, edit checks, RBQM risk indicators) are each built in their own silo, with no link back to the protocol text that justifies them. So when an amendment lands, there is nothing to trace it through: working out which forms, checks and indicators it affects means re-reading by hand.",
+    approach:
+      "Operationalised Contextual Biomedical Concepts (CxBCs): standard CDISC Biomedical Concepts extended with machine-actionable clinical context (timing, population, conditions) and typed links between concepts, paired with sponsor-specific functional ontologies. The protocol is tagged once, and everything downstream is generated from those tags: traceable eCRFs, executable data quality checks, and key risk indicators driven by the study's critical-to-quality factors. Because every generated artifact keeps its link back to the tagged protocol text, an amendment can be diffed against all of them the moment it drops.",
+    outcome:
+      "Won the hackathon. The same idea, traceability built into how artifacts are generated rather than a matrix maintained after the fact, also took 1st place in the conference's poster presentation as Poster #3, \"The Golden Thread: Automating End to End Traceability with Biomedical Concepts\".",
+    link: { label: "LinkedIn post", url: "https://lnkd.in/p/gc86RWNa" },
+  },
   {
     slug: "cdisc-ai-innovation-challenge-2026",
     event: "CDISC AI Innovation Challenge 2026",
@@ -455,9 +488,9 @@ export const hackathonWins: HackathonWin[] = [
       label: "LinkedIn post",
       url: "https://www.linkedin.com/posts/nandhakumar-s-12a415212_technicalexcellence-teamwork-innovation-activity-7426226780111323136-ow02",
     },
-    // Not featured: the homepage quadrant shows one hackathon, and the CDISC
-    // entry above is the stronger claim — an external competition, placed
-    // first. This stays a full entry on /building/hackathons.
+    // Not featured: the CDISC entry above is the stronger claim — an external
+    // competition, placed first. This stays a full entry in the Hackathons
+    // section of /projects.
     highlight: "Protocol PDF to CDISC USDM in one pipeline",
   },
 ];

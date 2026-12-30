@@ -38,7 +38,7 @@ export function SectionNav({ items }: { items: SectionNavItem[] }) {
     /*
       rootMargin's large negative bottom (-65%) means a section only counts as
       "current" once it reaches the upper band of the viewport. Without it the
-      bottom-most section — Publications, with one entry — can never win,
+      bottom-most section — Open Source, with two entries — can never win,
       because a short final section never occupies the middle of the screen.
       The -80px top clears the sticky strip itself.
     */

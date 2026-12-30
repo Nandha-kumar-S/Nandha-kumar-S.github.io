@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  Redirect stub: /writing/ was renamed to /blogs/. Static hosting (GitHub Pages)
+  can't send a server-side redirect, so this page forwards the visitor.
+  - JS path keeps the #fragment, so /writing/#section lands on the same section.
+  - meta refresh is the no-JS fallback (fragment is lost there).
+  - canonical + noindex tell search engines the real page is /blogs/.
+  Safe to delete once old links have stopped arriving.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved to /blogs/</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/blogs/" />
+    <meta http-equiv="refresh" content="0; url=/blogs/" />
+    <script>location.replace("/blogs/" + location.search + location.hash);</script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="/blogs/">/blogs/</a>.</p>
+  </body>
+</html>

@@ -49,25 +49,6 @@ function byDateDesc<T>(items: T[], getDate: (item: T) => string): T[] {
   return [...items].sort((a, b) => getDate(b).localeCompare(getDate(a)));
 }
 
-/**
- * Featured items first, then padded with the rest (in whatever order `items`
- * arrives in — pass a pre-sorted array if that matters) up to `limit`.
- *
- * The padding matters: marking just 1 item featured out of 3 still fills a
- * 2-card homepage quadrant, so a section never looks sparse because curation
- * hasn't caught up with content yet. Zero featured items falls all the way
- * through to "first `limit` items" — the empty-flag scenario the content
- * model requires.
- */
-function featuredOrRecent<T extends { featured?: boolean }>(
-  items: T[],
-  limit: number,
-): T[] {
-  const featured = items.filter((item) => item.featured);
-  const rest = items.filter((item) => !item.featured);
-  return [...featured, ...rest].slice(0, limit);
-}
-
 export async function getProfile(): Promise<Profile> {
   return profile;
 }
@@ -130,53 +111,4 @@ export async function getReadingNote(
 /** Every note slug — feeds generateStaticParams so each note prerenders. */
 export async function getReadingNoteSlugs(): Promise<string[]> {
   return readingNotes.map((note) => note.slug);
-}
-
-/** Curated homepage selections. */
-export async function getFeaturedWorkProjects(limit = 2): Promise<WorkProject[]> {
-  return featuredOrRecent(workProjects, limit);
-}
-
-export async function getFeaturedPersonalProjects(
-  limit = 2,
-): Promise<PersonalProject[]> {
-  return featuredOrRecent(personalProjects, limit);
-}
-
-export async function getFeaturedBlogPosts(limit = 2): Promise<BlogPost[]> {
-  return featuredOrRecent(byDateDesc(blogPosts, (p) => p.publishedOn), limit);
-}
-
-export async function getRecentReadingNotes(limit = 3): Promise<ReadingNote[]> {
-  return (await getReadingNotes()).slice(0, limit);
-}
-
-export async function getFeaturedHackathonWins(
-  limit = 1,
-): Promise<HackathonWin[]> {
-  // Source is already byDateDesc-sorted, so the "nothing featured" fallback
-  // still shows the most recent win rather than an arbitrary one.
-  return featuredOrRecent(await getHackathonWins(), limit);
-}
-
-/**
- * A package and a research paper are different shapes, so the homepage's
- * Publications quadrant needs one merged, taggable type to feature across
- * both — the same idea /building/publications already uses with its
- * KindBadge, reused here instead of duplicated.
- */
-export type FeaturedPublicationItem =
-  | ({ kind: "paper" } & Publication)
-  | ({ kind: "package" } & Package);
-
-export async function getFeaturedPublicationItems(
-  limit = 1,
-): Promise<FeaturedPublicationItem[]> {
-  const [pubs, pkgs] = await Promise.all([getPublications(), getPackages()]);
-  // Papers first, matching the ordering convention on /building/publications.
-  const combined: FeaturedPublicationItem[] = [
-    ...pubs.map((item) => ({ kind: "paper" as const, ...item })),
-    ...pkgs.map((item) => ({ kind: "package" as const, ...item })),
-  ];
-  return featuredOrRecent(combined, limit);
 }

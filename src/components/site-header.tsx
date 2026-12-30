@@ -26,7 +26,7 @@ export function SiteHeader({ name, cvUrl }: { name: string; cvUrl: string }) {
           reference's "Y.S." treatment. A nav item called "Home" reads as a
           template (D24), so the mark itself carries that job instead.
 
-          Unlike Building/Writing/Reading/Speaking/About, the mark has no
+          Unlike Projects/Blogs/Presentations/About, the mark has no
           underline to signal it's clickable, so `monogram-shimmer` (see
           globals.css) stands in for that: a soft sweep every 10s, still the
           rest of the time. `aria-label` carries the full name for screen

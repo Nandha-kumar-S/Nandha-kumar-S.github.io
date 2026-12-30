@@ -35,7 +35,9 @@ const nextConfig: NextConfig = {
    * one page, so nothing outside localhost ever linked to them.
    *
    * If a real URL ever needs redirecting on Pages, the only mechanism is an
-   * HTML stub in `public/` with a <meta http-equiv="refresh">.
+   * HTML stub in `public/` with a <meta http-equiv="refresh">. That's how the
+   * live renames are handled: public/{building,writing,speaking}/index.html
+   * forward to /projects, /blogs and /presentations.
    */
 };
 

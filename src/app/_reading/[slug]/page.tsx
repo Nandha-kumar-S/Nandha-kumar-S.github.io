@@ -11,6 +11,16 @@ import {
 import { getReadingNote, getReadingNoteSlugs } from "@/lib/content";
 
 /**
+ * PARKED — see the note at the top of ../page.tsx for why and how to restore.
+ *
+ * Props are typed by hand rather than with the generated
+ * `PageProps<"/reading/[slug]">`: Next only generates that type for routes
+ * that exist, and a parked route doesn't. This shape is identical, so it keeps
+ * compiling whether the folder is `_reading` or `reading`.
+ */
+type NotePageProps = { params: Promise<{ slug: string }> };
+
+/**
  * Tells Next.js every slug that exists, so each note becomes its own static
  * HTML file at build time rather than being rendered on demand.
  */
@@ -28,7 +38,7 @@ export async function generateStaticParams() {
  */
 export async function generateMetadata({
   params,
-}: PageProps<"/reading/[slug]">): Promise<Metadata> {
+}: NotePageProps): Promise<Metadata> {
   const { slug } = await params;
   const note = await getReadingNote(slug);
 
@@ -42,7 +52,7 @@ export async function generateMetadata({
 
 export default async function ReadingNotePage({
   params,
-}: PageProps<"/reading/[slug]">) {
+}: NotePageProps) {
   const { slug } = await params;
   const note = await getReadingNote(slug);
 

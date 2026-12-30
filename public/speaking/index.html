@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  Redirect stub: /speaking/ was renamed to /presentations/. Static hosting (GitHub Pages)
+  can't send a server-side redirect, so this page forwards the visitor.
+  - JS path keeps the #fragment, so /speaking/#section lands on the same section.
+  - meta refresh is the no-JS fallback (fragment is lost there).
+  - canonical + noindex tell search engines the real page is /presentations/.
+  Safe to delete once old links have stopped arriving.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved to /presentations/</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/presentations/" />
+    <meta http-equiv="refresh" content="0; url=/presentations/" />
+    <script>location.replace("/presentations/" + location.search + location.hash);</script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="/presentations/">/presentations/</a>.</p>
+  </body>
+</html>

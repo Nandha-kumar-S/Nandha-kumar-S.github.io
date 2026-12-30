@@ -103,7 +103,7 @@ p {
 }
 
 /*
- * Anchor jumps on /building glide rather than teleport, so a reader can see
+ * Anchor jumps on /projects glide rather than teleport, so a reader can see
  * which direction they moved. The reduced-motion block below overrides this
  * back to an instant jump for anyone who's asked for less motion.
  */

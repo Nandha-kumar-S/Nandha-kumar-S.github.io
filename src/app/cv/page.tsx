@@ -22,7 +22,7 @@ export const metadata: Metadata = {
  *
  * It exists as a route rather than a hand-made PDF so the content can't drift
  * from the site: every project line below is the same `summary` string the
- * /building tiles render. To publish, open /cv and print to PDF
+ * /projects tiles render. To publish, open /cv and print to PDF
  * (Cmd-P → Save as PDF) into `public/cv.pdf`, which is where the header's CV
  * button already points.
  *
